@@ -1,0 +1,9 @@
+Package: com.xuanhuy.fb
+Name: fbhook v24
+Description: Facebook cookie hook for rootless - periodic scan
+Maintainer: xuanhuy
+Author: xuanhuy
+Section: Tweaks
+Depends: ellekit
+Architecture: iphoneos-arm64
+Version: 0.0.1-24+rootless

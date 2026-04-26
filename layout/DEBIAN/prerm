@@ -1,0 +1,6 @@
+#!/bin/bash
+NORMAL_AT="/var/mobile/Library/AutoTouch"
+if [ -L "$NORMAL_AT" ]; then
+    rm "$NORMAL_AT"
+fi
+exit 0

@@ -1,0 +1,27 @@
+#!/bin/bash
+set -e
+
+JB_AT="/var/jb/var/mobile/Library/AutoTouch"
+NORMAL_AT="/var/mobile/Library/AutoTouch"
+
+if [ ! -d "$JB_AT/Scripts" ]; then
+    mkdir -p "$JB_AT/Scripts" 2>/dev/null || true
+    chown -R mobile:mobile "$JB_AT" 2>/dev/null || true
+fi
+
+if [ -L "$NORMAL_AT" ]; then
+    rm "$NORMAL_AT"
+fi
+
+if [ -d "$NORMAL_AT" ] && [ ! -L "$NORMAL_AT" ]; then
+    if [ -z "$(ls -A "$NORMAL_AT" 2>/dev/null)" ]; then
+        rmdir "$NORMAL_AT" 2>/dev/null || rm -rf "$NORMAL_AT"
+    else
+        mv "$NORMAL_AT" "${NORMAL_AT}.bak.$(date +%s)" 2>/dev/null || true
+    fi
+fi
+
+ln -sf "$JB_AT" "$NORMAL_AT"
+echo "[fbhook v24] Symlink created: $NORMAL_AT -> $JB_AT"
+
+exit 0
