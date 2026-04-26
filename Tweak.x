@@ -103,7 +103,7 @@ static void startBackgroundScan(void) {
     dispatch_resume(timer);
     
     // Quan trong: giu reference, khong cho timer bi release
-    static dispatch_source_t g_timer = nil;
+    static dispatch_source_t g_timer __attribute__((unused)) = nil;
     g_timer = timer;
 }
 
